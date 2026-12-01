@@ -131,7 +131,7 @@ assert_eq!(headings[2].id, "한국어-제목");
 assert!(html.contains(r#"id="привет-мир""#));
 ```
 
-`Heading::text` always holds the original heading text for display. The ids match GitHub's: a heading made only of punctuation or emoji has no letters left, so its id is empty (then `-1`, `-2`, … for repeats). Give such headings a word if they need a stable anchor.
+`Heading::text` always holds the original heading text for display. A heading made only of punctuation or emoji has no letters left to anchorize; comrak never emits an empty id, so it gets `-1` (then `-2`, `-3`, … for repeats). Give such headings a word if they need a stable anchor.
 
 ### Streaming into a writer
 
