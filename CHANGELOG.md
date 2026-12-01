@@ -126,6 +126,12 @@ Pre-1.0 caveat: cargo treats every `0.x` bump as fully incompatible. Read the
   letters, marks or digits now gets `-1` instead of an empty id, and
   repeats get `-2`, `-3`, ... instead of `-1`, `-2`, ... Headings with
   any letter or digit keep the ids they had.
+- **Coverage uses tarpaulin's `llvm` engine** in CI
+  (`coverage-engine: llvm` on the shared `rust-ci.yml` call). The
+  default `ptrace` engine attributes lines through debug info, so a
+  dependency-only change could start counting lines such as `impl`
+  headers and move the Codecov project figure without a source
+  change.
 - **Scope decision: mdx-gen is a CommonMark + GFM to HTML library,
   not an MDX compiler** (#30, option A). The README, the crate docs
   and the Cargo `description` now say so and point to the `mdxjs`
