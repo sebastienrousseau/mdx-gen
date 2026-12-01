@@ -14,6 +14,11 @@ jobs:
     with:
       rust-version: 'stable'
       run-coverage: true
+      # llvm instead of tarpaulin's ptrace default: ptrace maps lines
+      # through debug info, so a dependency-only change can start
+      # counting lines such as `impl` headers and move Codecov's
+      # project figure with no source change.
+      coverage-engine: llvm
     secrets:
       CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
 

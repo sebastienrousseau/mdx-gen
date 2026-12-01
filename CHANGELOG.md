@@ -48,10 +48,10 @@ Pre-1.0 caveat: cargo treats every `0.x` bump as fully incompatible. Read the
   slugifier. The audit showed it is already Unicode-aware (it keeps
   letters, marks and digits in every script and matches GitHub's
   anchors), so none of the feared empty or colliding ids appear for
-  real text. The one gap, shared with GitHub, is a heading with no
-  letters at all (emoji or punctuation only), whose id is empty; the
-  README's new "Heading IDs for non-Latin content" section documents
-  it.
+  real text. The one gap is a heading with no letters at all (emoji
+  or punctuation only): with comrak 1.2 its id is `-1` (repeats
+  `-2`, `-3`, ...) rather than empty; the README's new "Heading IDs
+  for non-Latin content" section documents it.
 - **Lazy-loading images** (#32): `MarkdownOptions::with_lazy_images(true)`
   (field `enable_lazy_images`, default `false`) adds
   `loading="lazy"` and `decoding="async"` to every image rendered
@@ -70,6 +70,12 @@ Pre-1.0 caveat: cargo treats every `0.x` bump as fully incompatible. Read the
   on nested `blob:` URLs) and **rustix 1.1.6** (RUSTSEC-2026-0486,
   unsound xattr functions) in `Cargo.lock`. `url` reaches mdx-gen
   through ammonia; `rustix` only through dev-dependencies.
+- **comrak 1.2 or newer** (Dependabot #64). comrak 1.2.0 fixes
+  quadratic-time parsing of escaped pipes in table cells and of
+  failing autolinks (GHSA-7f8r-4rh5-vr5h, regressed in 1.0.0), plus
+  further quadratic cases in 1.x. mdx-gen renders untrusted Markdown
+  with tables and autolinks on, so the requirement floor moves from
+  `1.1` to `1.2`.
 
 ### Performance
 
@@ -115,6 +121,17 @@ Pre-1.0 caveat: cargo treats every `0.x` bump as fully incompatible. Read the
   syntect adapter keeps the same `<pre>`/`<code>` tags and highlighted
   spans, and the full test suite passes as before.
 - `regex` 1.13.2, from Dependabot (#61).
+- comrak 1.2.0 and the dev-only `toml` 1.2.3, from Dependabot (#64).
+  comrak 1.2 never emits an empty header id: a heading with no
+  letters, marks or digits now gets `-1` instead of an empty id, and
+  repeats get `-2`, `-3`, ... instead of `-1`, `-2`, ... Headings with
+  any letter or digit keep the ids they had.
+- **Coverage uses tarpaulin's `llvm` engine** in CI
+  (`coverage-engine: llvm` on the shared `rust-ci.yml` call). The
+  default `ptrace` engine attributes lines through debug info, so a
+  dependency-only change could start counting lines such as `impl`
+  headers and move the Codecov project figure without a source
+  change.
 - **Scope decision: mdx-gen is a CommonMark + GFM to HTML library,
   not an MDX compiler** (#30, option A). The README, the crate docs
   and the Cargo `description` now say so and point to the `mdxjs`
@@ -491,7 +508,9 @@ utilities into a workspace.
   `criterion`) applied here; six obsoleted by the consolidated CI
   workflow + dropped `toml` dependency on `feat/v0.0.3`.
 
-[Unreleased]: https://github.com/sebastienrousseau/mdx-gen/compare/v0.0.6...HEAD
+[Unreleased]: https://github.com/sebastienrousseau/mdx-gen/compare/v0.0.7...HEAD
+[0.0.8]: https://github.com/sebastienrousseau/mdx-gen/compare/v0.0.7...v0.0.8
+[0.0.7]: https://github.com/sebastienrousseau/mdx-gen/compare/v0.0.6...v0.0.7
 [0.0.6]: https://github.com/sebastienrousseau/mdx-gen/compare/v0.0.5...v0.0.6
 [0.0.5]: https://github.com/sebastienrousseau/mdx-gen/compare/v0.0.4...v0.0.5
 [0.0.4]: https://github.com/sebastienrousseau/mdx-gen/compare/v0.0.3...v0.0.4

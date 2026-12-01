@@ -75,13 +75,14 @@ fn mixed_script_heading_keeps_both_scripts() {
     assert_eq!(headings[0].text, "API リファレンス v2");
 }
 
-/// Documented limitation, shared with GitHub: a heading with no
-/// letters, marks or digits anchorizes to an empty id.
+/// A heading with no letters, marks or digits has nothing left to
+/// anchorize. Since comrak 1.2 header ids are never empty: the first
+/// such heading gets `-1`, repeats `-2`, `-3`, ...
 #[test]
-fn emoji_only_heading_has_an_empty_id() {
+fn emoji_only_heading_gets_a_numbered_id() {
     let (_, headings) = render("# 🎉\n\n# 🎉\n", "");
     let ids: Vec<&str> =
         headings.iter().map(|h| h.id.as_str()).collect();
-    assert_eq!(ids, ["", "-1"]);
+    assert_eq!(ids, ["-1", "-2"]);
     assert_eq!(headings[0].text, "🎉");
 }
