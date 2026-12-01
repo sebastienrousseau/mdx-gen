@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Pre-1.0 caveat: cargo treats every `0.x` bump as fully incompatible. Read the
 "Breaking changes" section before upgrading.
 
-## [0.0.8] - 2026-11-23
+## [0.0.8] - 2026-12-01
 
 ### Added
 
@@ -114,6 +114,8 @@ Pre-1.0 caveat: cargo treats every `0.x` bump as fully incompatible. Read the
   unaffected; a struct literal that lists every field needs
   `..Default::default()`.
 - `html-escape` 0.3.1 and `log` 0.4.35, from Dependabot.
+- comrak 0.59.0 (was 0.56), from Dependabot (#54, folded in via
+  #55).
 - **Breaking for code that names comrak types:** comrak moves from
   0.59 to 1.1 (Dependabot #62). `MarkdownOptions::comrak_options` and
   `with_comrak_options` take comrak 1.x `Options`, so callers that
@@ -144,10 +146,10 @@ Pre-1.0 caveat: cargo treats every `0.x` bump as fully incompatible. Read the
 
 ### Removed
 
-- The vendored `crates/commons/` copy of euxis-commons 0.0.3. It was
-  excluded from the workspace and nothing built, tested or documented
-  it; mdx-gen stopped depending on it in 0.0.6. `crates/yaml_safe/`
-  stays parked.
+- The vendored `crates/commons/` copy of euxis-commons 0.0.3 (#56).
+  It was excluded from the workspace and nothing built, tested or
+  documented it; mdx-gen stopped depending on it in 0.0.6.
+  `crates/yaml_safe/` stays parked.
 
 ## [0.0.7] - 2026-11-01
 
@@ -508,7 +510,7 @@ utilities into a workspace.
   `criterion`) applied here; six obsoleted by the consolidated CI
   workflow + dropped `toml` dependency on `feat/v0.0.3`.
 
-[Unreleased]: https://github.com/sebastienrousseau/mdx-gen/compare/v0.0.7...HEAD
+[Unreleased]: https://github.com/sebastienrousseau/mdx-gen/compare/v0.0.8...HEAD
 [0.0.8]: https://github.com/sebastienrousseau/mdx-gen/compare/v0.0.7...v0.0.8
 [0.0.7]: https://github.com/sebastienrousseau/mdx-gen/compare/v0.0.6...v0.0.7
 [0.0.6]: https://github.com/sebastienrousseau/mdx-gen/compare/v0.0.5...v0.0.6
