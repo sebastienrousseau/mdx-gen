@@ -28,15 +28,18 @@ jobs:
       language: rust
 
   docs:
-    if: github.ref == 'refs/heads/main'
+    # docs.yml's GitHub Pages job asks for pages and id-token write, and
+    # GitHub checks that at startup even though host: cloudflare skips
+    # the job; the repository default would grant write to everything.
+    permissions:
+      contents: read
+      actions: read
+      pages: write
+      id-token: write
     uses: sebastienrousseau/pipelines/.github/workflows/docs.yml@main
     with:
       type: rust
-      # rustdoc output directory is the crate name with hyphens
-      # converted to underscores (`mdx-gen` → `mdx_gen`). The
-      # upstream docs workflow uses this input verbatim as the URL
-      # the root index.html redirects to, so it must be the
-      # underscore form; otherwise `https://doc.mdxgen.com/` bounces
-      # to a 404 at `/mdx-gen/`.
       redirect-crate: mdx_gen
-      cname: doc.mdxgen.com
+      host: cloudflare
+      domain: docs.mdxgen.com
+    secrets: inherit

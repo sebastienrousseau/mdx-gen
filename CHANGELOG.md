@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 Pre-1.0 caveat: cargo treats every `0.x` bump as fully incompatible. Read the
 "Breaking changes" section before upgrading.
 
+## [Unreleased]
+
+### Changed
+
+- **The API docs move to docs.mdxgen.com**, on Cloudflare Workers instead
+  of GitHub Pages, through the shared `docs.yml` with `host: cloudflare`.
+  `/` and `/mdx_gen` answer with a 301 to `/mdx_gen/index.html`, every
+  page gets security headers, a missing page gets a 404 status, and
+  doc.mdxgen.com answers with a 301 to the same path on docs.mdxgen.com.
+
 ## [0.0.8] - 2026-12-01
 
 ### Added
