@@ -41,5 +41,6 @@ jobs:
       type: rust
       redirect-crate: mdx_gen
       host: cloudflare
+      worker-name: mdxgen-docs
       domain: docs.mdxgen.com
     secrets: inherit
